@@ -5,12 +5,12 @@
       "id": "retubed-coop",
       "name": "RETUBED Co-op (Quest port)",
       "author": "LionManOfGod, ported by cyclone018",
-      "version": "0.43.0-quest.1",
+      "version": "0.43.0-quest.2",
       "description": "Unofficial Quest port of Multiplayer by LionManOfGod (MIT): co-op on your own saves, with proximity voice. Uses the network and sends your position, gear, game events and voice to the other players; only play with people you trust. Needs Condiment Standalone 0.1.1 or newer.",
       "file": "RetubedCoop.zip",
       "path": "mods/retubed-coop/RetubedCoop.zip",
-      "size": 3813981,
-      "sha256": "d4fd3bc8b46484e002f4e262e2b82f7111fcd2fbd66e43307cf8a71675c3ab5a",
+      "size": 4214075,
+      "sha256": "8cad76f162929f37ab593b701f6028a8b90c92ed1562d6b6c844bd6f77070f7f",
       "game": "20261221A"
     }
   ]
