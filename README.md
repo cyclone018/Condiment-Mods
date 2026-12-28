@@ -33,6 +33,14 @@ mods/my-mod/
   `BepInEx/config/` and `mods/` folders.
 - File names must be unique across all mods, and each file must be under 95 MB.
 
+## Updating a mod
+
+Replace the file in its folder and raise `version` in `mod.json`. Keep the folder name and the file name the same:
+they're how the patcher knows it's the same mod. Players who installed the mod from **Browse** get the new
+version automatically the next time they open the patcher (marked with a ● badge), unless `game` names a
+different game version than the one they have; then it shows as **Update** in Browse instead. The game gets it
+with their next **Update game**. Git history keeps every earlier version.
+
 When the change lands on `main`, a GitHub Action rebuilds `index.json` with each file's size and
 SHA-256. The patcher checks the hash after downloading, so don't edit `index.json` by hand.
 To check a change locally: `python3 scripts/build_index.py`.
