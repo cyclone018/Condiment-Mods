@@ -1,7 +1,7 @@
 {
   "name": "RETUBED Co-op (Quest port)",
   "author": "LionManOfGod, ported by cyclone018",
-  "version": "0.43.0-quest-POC.3",
-  "description": "Unofficial Quest port of Multiplayer by LionManOfGod (MIT): co-op on your own saves, with proximity voice. Uses the network and sends your position, gear, game events and voice to the other players; only play with people you trust. Needs Condiment Standalone 0.1.1 or newer.",
+  "version": "0.46.0-quest-POC.4",
+  "description": "Unofficial Quest port of Multiplayer by LionManOfGod (MIT): co-op on your own saves, with proximity voice. Can join RETUBED-Coop 0.46.0 on a PC over LAN (turn on cross-play in the co-op settings). Uses the network and sends your position, gear, game events and voice to the other players; only play with people you trust. Needs Condiment Standalone 0.1.1 or newer.",
   "game": "20261221A"
 }
