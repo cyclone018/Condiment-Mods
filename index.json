@@ -2,6 +2,30 @@
   "format": 1,
   "mods": [
     {
+      "id": "condiment-tweaks",
+      "name": "Condiment Tweaks",
+      "author": "cyclone018",
+      "version": "1.0.0",
+      "description": "Small gameplay tweaks: slow motion on a button, every spawner item unlocked, a quick item spawner, a stats readout, and a double-tap on the left Y button to open the wrist menu. Each one can be turned off on the Mods page. No cheats.",
+      "file": "CondimentTweaks.dll",
+      "path": "mods/condiment-tweaks/CondimentTweaks.dll",
+      "size": 40448,
+      "sha256": "b9b4fcc01ed6319480562210037bc6ec10ea0219d2c71d7823161374851c8bab",
+      "game": "20261221A"
+    },
+    {
+      "id": "condiment-wrist",
+      "name": "Condiment Wrist Menu",
+      "author": "cyclone018",
+      "version": "0.1.0",
+      "description": "Adds a CONDIMENT tab to the wrist menu, with the settings of your mods: the ones on the settings app's Mods page, and RETUBED mods' pages.",
+      "file": "CondimentWrist.dll",
+      "path": "mods/condiment-wrist/CondimentWrist.dll",
+      "size": 59904,
+      "sha256": "6c342920ae4ad6d9cc748444c274f50056b10082177ada7fd507ae6e7c2cea27",
+      "game": "20261221A"
+    },
+    {
       "id": "h3lib",
       "name": "H3Lib",
       "author": "Tom (h3lib)",
@@ -14,6 +38,18 @@
       "game": "20261221A"
     },
     {
+      "id": "retubed-compat",
+      "name": "RETUBED Compat Layer (ALPHA)",
+      "author": "cyclone018",
+      "version": "0.1.0-alpha",
+      "description": "ALPHA: runs RETUBED (PC BepInEx 5) mods on Quest by converting them as the game starts. Needed by TubeKit and the mods made with it. Their wrist pages show on the CONDIMENT tab when the Condiment wrist menu is also installed. Expect bugs; not every RETUBED mod works yet. Not affiliated with RETUBED. Includes Newtonsoft.Json (MIT).",
+      "file": "CondimentRetubed.zip",
+      "path": "mods/retubed-compat/CondimentRetubed.zip",
+      "size": 344123,
+      "sha256": "f561c1269823179e8a794737d5c549c672a94dcfaee8aab32ec156e3cb1f6333",
+      "game": "20261221A"
+    },
+    {
       "id": "retubed-coop",
       "name": "RETUBED Co-op (Quest port)",
       "author": "LionManOfGod, ported by cyclone018",
@@ -23,6 +59,30 @@
       "path": "mods/retubed-coop/RetubedCoop.zip",
       "size": 13571588,
       "sha256": "07935f402c57ac59cde99de12dddce44b1c76761d7d3ca90525b86bd358b3a59",
+      "game": "20261221A"
+    },
+    {
+      "id": "stockpile",
+      "name": "Stockpile",
+      "author": "cyclone018",
+      "version": "1.0.0",
+      "description": "Give yourself Metal, Meat, Mustard, Money and XP from the wrist menu (CONDIMENT tab) or the Mods page. Needs TubeKit and RETUBED Compat Layer.",
+      "file": "Stockpile.zip",
+      "path": "mods/stockpile/Stockpile.zip",
+      "size": 3985,
+      "sha256": "a28e99af71f6a89c1c3843ae30c814c23db9655c24d02eae1a317b5db1e8404b",
+      "game": "20261221A"
+    },
+    {
+      "id": "tubekit",
+      "name": "TubeKit (unofficial Quest build)",
+      "author": "TimBuckrue, Quest build by cyclone018",
+      "version": "1.4.0",
+      "description": "TimBuckrue's TubeKit 1.4.0, the toolkit RETUBED mods are built on, compiled unchanged from his source (MIT, github.com/TimBuckrue/TubeKit). Unofficial on Quest: please report Quest problems to Condiment, not to him. Needs RETUBED Compat Layer. Known issue: item packages based on the game's items don't work on Quest yet.",
+      "file": "TubeKit.zip",
+      "path": "mods/tubekit/TubeKit.zip",
+      "size": 752020,
+      "sha256": "b6df79f3a4178160da6bda470541e6856e06768f8945150c695a301273c67861",
       "game": "20261221A"
     }
   ]
