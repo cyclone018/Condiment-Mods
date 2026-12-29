@@ -1,0 +1,53 @@
+# Follows the releases listed in scripts/watch.json: a newer release goes straight into mods/ and index.json on main,
+# so the patcher's Browse list (and players' automatic mod updates) get it. Runs every 3 hours, or by hand.
+name: Watch mod releases
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch-releases
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for newer releases
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/watch_releases.py check > "$RUNNER_TEMP/updates.json"
+          cat "$RUNNER_TEMP/updates.json"
+          echo "mods=$(jq -r '[.[].mod] | join(" ")' "$RUNNER_TEMP/updates.json")" >> "$GITHUB_OUTPUT"
+      - name: Pull them into the mod list
+        if: steps.check.outputs.mods != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODS: ${{ steps.check.outputs.mods }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for mod in $MODS; do
+            # one mod failing (a renamed file, a qmod with libraries) doesn't hold up the others
+            if ! out=$(python3 scripts/watch_releases.py apply "$mod"); then
+              echo "::warning::$mod was not updated: see the log above"
+              git checkout -- "mods/$mod" 2>/dev/null || true
+              git clean -fdq -- "mods/$mod"
+              continue
+            fi
+            echo "$out"
+            python3 scripts/build_index.py
+            version=$(jq -r .version <<<"$out")
+            git add "mods/$mod" index.json
+            git commit -q -m "$mod $version" -m "From $(jq -r .release <<<"$out")" \
+              -m "File $(jq -r .file <<<"$out"), $(jq -r .size <<<"$out") bytes, SHA-256 $(jq -r .sha256 <<<"$out")."
+          done
+          git push
