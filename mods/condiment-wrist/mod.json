@@ -3,5 +3,8 @@
   "author": "cyclone018",
   "version": "0.1.0",
   "description": "Adds a CONDIMENT tab to the wrist menu, with the settings of your mods: the ones on the settings app's Mods page, and RETUBED mods' pages.",
-  "game": "20261221A"
+  "game": "20261221A",
+  "tags": [
+    "interface"
+  ]
 }

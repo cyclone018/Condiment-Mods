@@ -11,7 +11,10 @@
       "path": "mods/condiment-tweaks/CondimentTweaks.dll",
       "size": 40448,
       "sha256": "b9b4fcc01ed6319480562210037bc6ec10ea0219d2c71d7823161374851c8bab",
-      "game": "20261221A"
+      "game": "20261221A",
+      "tags": [
+        "gameplay"
+      ]
     },
     {
       "id": "condiment-wrist",
@@ -23,7 +26,10 @@
       "path": "mods/condiment-wrist/CondimentWrist.dll",
       "size": 59904,
       "sha256": "6c342920ae4ad6d9cc748444c274f50056b10082177ada7fd507ae6e7c2cea27",
-      "game": "20261221A"
+      "game": "20261221A",
+      "tags": [
+        "interface"
+      ]
     },
     {
       "id": "h3lib",
@@ -35,7 +41,15 @@
       "path": "mods/h3lib/libh3lib.so",
       "size": 48945680,
       "sha256": "66d31307d68b8b4f9c1c808efd2f57172ad568296d9ead063f9c9cd5246a3b12",
-      "game": "20261221A"
+      "game": "20261221A",
+      "conflicts": [
+        "retubed-coop"
+      ],
+      "tags": [
+        "library"
+      ],
+      "license": "MIT",
+      "home": "https://github.com/h3lib/h3lib"
     },
     {
       "id": "retubed-compat",
@@ -47,7 +61,12 @@
       "path": "mods/retubed-compat/CondimentRetubed.zip",
       "size": 344123,
       "sha256": "f561c1269823179e8a794737d5c549c672a94dcfaee8aab32ec156e3cb1f6333",
-      "game": "20261221A"
+      "game": "20261221A",
+      "tags": [
+        "library",
+        "retubed",
+        "alpha"
+      ]
     },
     {
       "id": "retubed-coop",
@@ -59,7 +78,13 @@
       "path": "mods/retubed-coop/RetubedCoop.zip",
       "size": 13571588,
       "sha256": "07935f402c57ac59cde99de12dddce44b1c76761d7d3ca90525b86bd358b3a59",
-      "game": "20261221A"
+      "game": "20261221A",
+      "conflicts": [
+        "h3lib"
+      ],
+      "tags": [
+        "multiplayer"
+      ]
     },
     {
       "id": "stockpile",
@@ -71,7 +96,15 @@
       "path": "mods/stockpile/Stockpile.zip",
       "size": 3985,
       "sha256": "a28e99af71f6a89c1c3843ae30c814c23db9655c24d02eae1a317b5db1e8404b",
-      "game": "20261221A"
+      "game": "20261221A",
+      "needs": [
+        "tubekit",
+        "retubed-compat"
+      ],
+      "tags": [
+        "cheats",
+        "retubed"
+      ]
     },
     {
       "id": "tubekit",
@@ -83,7 +116,16 @@
       "path": "mods/tubekit/TubeKit.zip",
       "size": 752020,
       "sha256": "b6df79f3a4178160da6bda470541e6856e06768f8945150c695a301273c67861",
-      "game": "20261221A"
+      "game": "20261221A",
+      "needs": [
+        "retubed-compat"
+      ],
+      "tags": [
+        "library",
+        "retubed"
+      ],
+      "license": "MIT",
+      "home": "https://github.com/TimBuckrue/TubeKit"
     }
   ]
 }

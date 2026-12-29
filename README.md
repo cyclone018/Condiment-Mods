@@ -32,6 +32,18 @@ mods/my-mod/
   a `.dll` to `BepInEx/plugins/`, a `.so` to `mods/`, and a `.zip` by its `BepInEx/plugins/`,
   `BepInEx/config/` and `mods/` folders.
 - File names must be unique across all mods, and each file must be under 95 MB.
+- Optional, for patcher 0.2.0 and newer:
+  - `needs`: ids of mods it needs, e.g. `["tubekit"]`; the patcher installs them with it. Use `"<list>:<id>"`
+    for a mod in another list.
+  - `conflicts`: ids of mods it doesn't work with; the patcher warns before installing or updating the game.
+  - `changes`: what's new in this version, shown before an update and on the mod's page.
+  - `tags` (e.g. `["gameplay"]`), `home` (an https page) and `license`, shown on the mod's page.
+  - An `icon.png` (or `icon.jpg`, at most 512 KB) next to `mod.json` is the mod's icon.
+
+### Your own list
+
+The patcher's **Browse > Repositories...** adds any GitHub repository laid out like this one (an `index.json` at its
+top, built by `scripts/build_index.py`). Its mods show as not reviewed, and the patcher warns before installing them.
 
 ## Updating a mod
 

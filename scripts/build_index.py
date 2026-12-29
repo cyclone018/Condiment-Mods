@@ -7,8 +7,15 @@ Each mod is a folder mods/<id>/ holding a mod.json and exactly one mod file (.dl
                                "description": "What it does.", "game": "20261221A"}
     mods/my-mod/MyMod.dll
 
-"game" is optional: the game version the mod was made for. The size and SHA-256 of the file are
-filled in here, and the patcher checks the hash after downloading. Exits non-zero on a bad entry.
+Optional in mod.json:
+    "game"       the game version the mod was made for
+    "needs"      ids of mods it needs (installed with it): ["tubekit"], or "<list>:<id>" for another list
+    "conflicts"  ids of mods it doesn't work with (the patcher warns)
+    "changes"    what's new in this version (shown before an update and on the mod's page)
+    "tags"       ["gameplay", ...];  "home" an https page;  "license"
+An icon.png (or icon.jpg, at most 512 KB) next to mod.json is the mod's icon in the patcher.
+The size and SHA-256 of the file are filled in here, and the patcher checks the hash after downloading.
+Exits non-zero on a bad entry.
 """
 import hashlib
 import json
@@ -22,6 +29,8 @@ ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._ -]{0,127}\.(dll|so|zip)$", re.IGNORECASE)
 MAX_SIZE = 95 * 1024 * 1024  # GitHub refuses files over 100 MB
 REQUIRED = ("name", "author", "version", "description")
+ICONS = ("icon.png", "icon.jpg")
+REF = re.compile(r"^([a-z0-9]+:)?[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
 def entry(folder: Path):
@@ -34,7 +43,7 @@ def entry(folder: Path):
     for key in REQUIRED:
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"mod.json needs a text \"{key}\"")
-    files = [f for f in folder.iterdir() if f.is_file() and f.name != "mod.json" and not f.name.startswith(".")]
+    files = [f for f in folder.iterdir() if f.is_file() and f.name not in ("mod.json",) + ICONS and not f.name.startswith(".")]
     if len(files) != 1:
         raise ValueError(f"needs exactly one mod file next to mod.json, found {len(files)}")
     f = files[0]
@@ -56,6 +65,28 @@ def entry(folder: Path):
     }
     if isinstance(meta.get("game"), str) and meta["game"].strip():
         out["game"] = meta["game"].strip()
+    for key in ("needs", "conflicts", "tags"):
+        v = meta.get(key)
+        if v is None:
+            continue
+        if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v):
+            raise ValueError(f"\"{key}\" must be a list of texts")
+        if key != "tags":
+            for x in v:
+                if not REF.match(x):
+                    raise ValueError(f"\"{key}\": {x!r} isn't a mod id")
+        out[key] = [x.strip() for x in v]
+    for key in ("changes", "license"):
+        if isinstance(meta.get(key), str) and meta[key].strip():
+            out[key] = meta[key].strip()
+    if isinstance(meta.get("home"), str) and meta["home"].startswith("https://"):
+        out["home"] = meta["home"].strip()
+    for icon in ICONS:
+        if (folder / icon).is_file():
+            if (folder / icon).stat().st_size > 512 * 1024:
+                raise ValueError(f"{icon}: over 512 KB")
+            out["icon"] = f"mods/{folder.name}/{icon}"
+            break
     return out
 
 
@@ -73,6 +104,12 @@ def main():
             continue
         names[key] = folder.name
         mods.append(e)
+    ids = {m["id"] for m in mods}
+    for m in mods:   # a needed or conflicting mod of this list must be in it
+        for key in ("needs", "conflicts"):
+            for x in m.get(key, []):
+                if ":" not in x and x not in ids:
+                    bad.append(f"mods/{m['id']}: \"{key}\" names {x}, which isn't in the list")
     if bad:
         print("\n".join(bad), file=sys.stderr)
         sys.exit(1)

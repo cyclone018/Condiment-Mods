@@ -3,5 +3,10 @@
   "author": "cyclone018",
   "version": "0.1.0-alpha",
   "description": "ALPHA: runs RETUBED (PC BepInEx 5) mods on Quest by converting them as the game starts. Needed by TubeKit and the mods made with it. Their wrist pages show on the CONDIMENT tab when the Condiment wrist menu is also installed. Expect bugs; not every RETUBED mod works yet. Not affiliated with RETUBED. Includes Newtonsoft.Json (MIT).",
-  "game": "20261221A"
+  "game": "20261221A",
+  "tags": [
+    "library",
+    "retubed",
+    "alpha"
+  ]
 }

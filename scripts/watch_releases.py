@@ -129,7 +129,7 @@ def apply(mod):
 
     folder = MODS / mod
     folder.mkdir(parents=True, exist_ok=True)
-    old = [f for f in folder.iterdir() if f.is_file() and f.name != "mod.json" and not f.name.startswith(".")]
+    old = [f for f in folder.iterdir() if f.is_file() and f.name not in ("mod.json", "icon.png", "icon.jpg") and not f.name.startswith(".")]
     if old and [f.name for f in old] != [name]:
         raise SystemExit(f"the release's file is {name}, the mod's is {', '.join(f.name for f in old)}: "
                          "a renamed file is a different mod to the patcher, so a person has to decide")
