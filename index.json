@@ -36,15 +36,12 @@
       "name": "H3Lib",
       "author": "Tom (h3lib)",
       "version": "0.17.1",
-      "description": "The shared library that mods made with H3Lib need: get it if a mod says it needs H3Lib. Also adds pages to the board right of the hub's stairs. MIT, from github.com/h3lib/h3lib; this entry follows its releases. Known issue: with RETUBED Co-op (Quest port) also installed, the game quits while starting; we're looking into it.",
+      "description": "The shared library that mods made with H3Lib need: get it if a mod says it needs H3Lib. Also adds pages to the board right of the hub's stairs. MIT, from github.com/h3lib/h3lib; this entry follows its releases.",
       "file": "libh3lib.so",
       "path": "mods/h3lib/libh3lib.so",
       "size": 48945568,
       "sha256": "9d5f596a636377056525346ede8e3c43bc11b661a4e8240c73fae3111a17aef3",
       "game": "20261221A",
-      "conflicts": [
-        "retubed-coop"
-      ],
       "tags": [
         "library"
       ],
@@ -68,24 +65,6 @@
         "alpha"
       ],
       "changes": "Found and fixed by play-testing RETUBED-Mods on a Quest 3 (see each mod's Quest rating):\n- A mod's change to the game's code (Harmony transpiler), which can't run on Quest's native code, now gets a stand-in that does the same from outside, for Gimme A Break, Sprint Bob, Facility Shuffle, Hit Feedback, Dispenser Ammo, Squoin Filter and CHIPR; NoIntros' changed waits are read from what it asks for and applied as the game runs\n- Fixed a hang at startup: async game steps are followed with native hooks, and a mod's patch on one is left out (on Quest it would stop it)\n- Mods that take a 9-16 byte game struct (Facility Shuffle's and TubeKit's hall patrol patches) no longer break the game's patrol spawning: their patches run through a register-level hook\n- Game methods and assemblies show mods their PC names (Il2CppFootlong is Footlong; generated method names), game interfaces answer as on PC, and several Unity calls the Quest build left out have stand-ins (Flick Pull now finds all its hooks)\n- Random numbers and JSON pass between mods and the game (Facility Shuffle's machine stock, TubeKit's saved groups)\n- CHIPR's exact-build checks pass, and its 1.0.1 code check is answered by the stand-in that does the labelling\n- ConfiguR settings pages, LayerMask names, nested types, properties and more reflection work as on PC\n- Each mod is set up on its own: one that fails no longer stops the rest"
-    },
-    {
-      "id": "retubed-coop",
-      "name": "RETUBED Co-op (Quest port)",
-      "author": "LionManOfGod, ported by cyclone018",
-      "version": "0.46.0-quest-POC.8",
-      "description": "Unofficial Quest port of Multiplayer by LionManOfGod (MIT): co-op on your own saves, with proximity voice. Can join RETUBED-Coop 0.46.0 on a PC over LAN (turn on cross-play in the co-op settings). Uses the network and sends your position, gear, game events and voice to the other players; only play with people you trust. Needs Condiment Standalone 0.1.1 or newer.",
-      "file": "RetubedCoop.zip",
-      "path": "mods/retubed-coop/RetubedCoop.zip",
-      "size": 13571588,
-      "sha256": "07935f402c57ac59cde99de12dddce44b1c76761d7d3ca90525b86bd358b3a59",
-      "game": "20261221A",
-      "conflicts": [
-        "h3lib"
-      ],
-      "tags": [
-        "multiplayer"
-      ]
     },
     {
       "id": "stockpile",
