@@ -35,12 +35,12 @@
       "id": "h3lib",
       "name": "H3Lib",
       "author": "Tom (h3lib)",
-      "version": "0.17.0",
+      "version": "0.17.1",
       "description": "The shared library that mods made with H3Lib need: get it if a mod says it needs H3Lib. Also adds pages to the board right of the hub's stairs. MIT, from github.com/h3lib/h3lib; this entry follows its releases. Known issue: with RETUBED Co-op (Quest port) also installed, the game quits while starting; we're looking into it.",
       "file": "libh3lib.so",
       "path": "mods/h3lib/libh3lib.so",
-      "size": 48945680,
-      "sha256": "66d31307d68b8b4f9c1c808efd2f57172ad568296d9ead063f9c9cd5246a3b12",
+      "size": 48945568,
+      "sha256": "9d5f596a636377056525346ede8e3c43bc11b661a4e8240c73fae3111a17aef3",
       "game": "20261221A",
       "conflicts": [
         "retubed-coop"
