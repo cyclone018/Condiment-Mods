@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "mods": {
     "condiment:condiment-wrist": {
       "rating": "functional",
@@ -151,10 +151,45 @@
     },
     "condiment:retubed-compat": {
       "rating": "functional",
-      "version": "0.2.0-alpha",
+      "version": "0.2.1-alpha",
       "game": "20261221A",
-      "tested": "2026-12-29",
-      "why": "Runs 17 RETUBED-Mods mods, TubeKit and Stockpile together on a Quest 3, from startup through a Facility run, with no errors (the ratings of those mods say what each one needs from it). It's an alpha: mods not in the ratings may still hit something it doesn't handle yet."
+      "tested": "2026-12-30",
+      "why": "Built for Quest. Runs the RETUBED-list mods: with all of them on (Complete H3VR2 Overhaul, Bosses and the rest), the Hub and Facility ran without crashing. Each mod's own rating says what of it works."
+    },
+    "retubed:floralys.difficulty": {
+      "rating": "functional",
+      "version": "1.1.0",
+      "game": "20261221A",
+      "tested": "2026-12-30",
+      "why": "Needs RETUBED Compat Layer 0.2.1-alpha. All 21 parts start, and the Hub and Facility ran with every part on, with no crashes. Some pieces are off on Quest: Smooth Raids' 'Senses of the enemies' (it keeps copies of the AI's native data, which Quest's interop can't make), its 'Sounds that have ended' and 'Menus and the mouse' (they look for PC-only code), and its change to the sosig damage maths; Ammo Info can't work out damage numbers; Armored Sosigs' and Difficulty's sosig damage patch and Ammo Stack's grip-pose patch are left out (the game hands those results back in a way the layer can't reach yet). The other damage patches now run, but weren't tried in a real fight."
+    },
+    "retubed:lionmanofgod.bosses": {
+      "rating": "functional",
+      "version": "1.4.4",
+      "game": "20261221A",
+      "tested": "2026-12-30",
+      "why": "Needs RETUBED Compat Layer 0.2.1-alpha (0.2.0 crashed in the Facility: the mod's `using` blocks on game objects jumped to the wrong code). Facility runs with it on stay up. Its patch on the player's damage result is left out, and its own sound lines may not play on Quest (they hand FMOD sound data in a way the Quest build doesn't match)."
+    },
+    "retubed:Gratta.nuketo": {
+      "rating": "not tested",
+      "version": "0.1.0",
+      "game": "20261221A",
+      "tested": "2026-12-30",
+      "why": "Starts without errors and reads its level file on Quest, but its level hasn't been played yet."
+    },
+    "retubed:gunrig.magassist": {
+      "rating": "not tested",
+      "version": "1.0.1",
+      "game": "20261221A",
+      "tested": "2026-12-30",
+      "why": "Starts without errors on Quest; what it does in your hands hasn't been tried yet."
+    },
+    "retubed:gunrig.retubed": {
+      "rating": "not tested",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-30",
+      "why": "Starts on Quest, but its pose recorder fails there (the Quest's interop can't hand the game a callback that changes a position in place). The rest hasn't been tried in your hands yet."
     }
   }
 }
