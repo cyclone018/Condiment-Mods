@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "updated": "2026-12-29",
+  "mods": {
+    "condiment:condiment-wrist": {
+      "rating": "functional",
+      "version": "0.1.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Built for Quest. Its CONDIMENT tab shows on the wrist menu."
+    },
+    "condiment:tubekit": {
+      "rating": "functional",
+      "version": "1.4.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Built for Quest. It starts, gives RETUBED mods their settings pages and wrist rows, and guards saved groups from items that aren't installed. Features that need the PC RETUBED itself say they're unavailable."
+    },
+    "condiment:stockpile": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts on Quest and ran through a Facility run with no errors."
+    },
+    "retubed:retubed.mods.nointros": {
+      "rating": "functional",
+      "version": "1.2.5",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Skips the 7 seconds of logo screens at startup. It works by changing the waits inside the game's own code, which can't be done that way on Quest (the game is compiled to native code there); the RETUBED Compat Layer reads what it asks for and shortens those waits as the game runs instead."
+    },
+    "retubed:retubed.mods.shouldertweaks": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Both tweaks apply: scopes are no longer pulled to the eye, and the virtual stock doesn't hold a shouldered gun. On Quest the game method it changes has a generated name; the compat layer shows it the PC name."
+    },
+    "retubed:retubed.mods.gimmeabreak": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts, adds its wrist row, and break actions ask it before the release lever moves the safety. Its change to the game's code is done by a compat layer stand-in on Quest. Not yet tried with a break-action gun in hand."
+    },
+    "retubed:local.retubed.facilityshuffle": {
+      "rating": "functional",
+      "version": "1.18.3",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Shuffles loot rooms and vending machine stock, and tracks hall patrols, through a Facility run with no errors. Needed three compat layer fixes: its gun-room filter runs as a stand-in, the random numbers it hands the game are converted, and its hall-patrol patch runs through a register-level hook (the Quest's patch bridge can't pass the patrol hall it gets)."
+    },
+    "retubed:io.github.sandrosmaximus.squoinfilter": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Filters enemy equipment as sosigs spawn (seen in a Facility run) and filters placed loot. Both of its changes to the game's code are done by compat layer stand-ins on Quest; the async spawn is followed with a native hook, since patching it the PC way stops the game."
+    },
+    "retubed:local.retubed.sprintbob": {
+      "rating": "functional",
+      "version": "1.10.2",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts, reads your calibrated height and follows the headset. Its direction-only stick runs as a compat layer stand-in. Tested with the headset on a desk, so the run-in-place sprint itself wasn't tried; it logs its height again each time tracking comes back, which is normal."
+    },
+    "retubed:flickpull.retubed": {
+      "rating": "functional",
+      "version": "1.3.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Finds every game hook it needs (distance grab, storage, aim line). The compat layer fills in six Unity calls the Quest build doesn't have; two of them only change looks: the pull line's ends stay square, and its highlight may cast a shadow. The flick gesture itself wasn't tried (headset not worn)."
+    },
+    "retubed:local.retubed.hitfeedback": {
+      "rating": "functional",
+      "version": "1.3.1",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts and its hit sounds and regeneration are hooked in (its sound change runs as a compat layer stand-in). Getting hurt wasn't part of the test run."
+    },
+    "retubed:local.retubed.dispenserammo": {
+      "rating": "functional",
+      "version": "1.2.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts with no errors; its change to how terminals load rounds runs as a compat layer stand-in. Not yet tried at a terminal."
+    },
+    "retubed:local.retubed.quietfacility": {
+      "rating": "functional",
+      "version": "1.3.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts and its Facility music settings are in place; ran through a Facility run with no errors."
+    },
+    "retubed:chipr.blueprint-indicators": {
+      "rating": "functional",
+      "version": "1.0.1",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts and is ready. It labels rows by changing the CHIPR app's code, and checks that code before it does; on Quest the code is native, so a compat layer stand-in labels the rows and answers that check. Not yet seen with a CHIP in the CHIPR app."
+    },
+    "retubed:io.github.sandrosmaximus.taptoadd": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts with no errors; its private copy of a game method is made by a compat layer stand-in."
+    },
+    "retubed:io.github.sandrosmaximus.wrhcardguard": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts and ran through a Facility run with no errors."
+    },
+    "retubed:gratta.retubed.grenadepinbite": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts, loads its spit sound and bite settings. Biting a pin wasn't tried (headset not worn)."
+    },
+    "retubed:gratta.wristmenus": {
+      "rating": "functional",
+      "version": "0.1.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts with no errors and its settings page is in place."
+    },
+    "retubed:gratta.gamemodes": {
+      "rating": "functional",
+      "version": "0.2.8",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts with its 3 modes and follows level changes (Hub, Facility) with no errors."
+    },
+    "retubed:lukasdev.anycaliber": {
+      "rating": "functional",
+      "version": "1.0.0",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Starts with no errors and its round-holder patch is in place. Loading a round of another caliber wasn't tried."
+    },
+    "retubed:retubed.mods.f45redux": {
+      "rating": "borked",
+      "version": "4.3.1",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Its levels are made on first start by a converter that runs on a PC (it extracts them from files of the first game). That can't run on Quest, so the mod turns itself off and the game runs without it."
+    }
+  }
+}

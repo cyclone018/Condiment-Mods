@@ -70,6 +70,28 @@ or file copies, is skipped with a warning for a person to look at. To check by h
 
 Followed now: **H3Lib** ([h3lib/h3lib](https://github.com/h3lib/h3lib), pre-releases included).
 
+## Quest ratings
+
+`quest-ratings.json` says how each mod did when it was tried on a Quest, like Valve's Steam Deck ratings. The patcher
+(0.2.1 and later) shows it as a badge on every mod, in Browse, RETUBED and Installed, and the mod's page says why.
+
+| Badge | Means |
+| --- | --- |
+| **Functional** | Tried on Quest: it starts, everything it hooks into is in place (through the compat layer's stand-ins where the Quest build differs), and a Facility run went through with no errors from it. The reason says what was seen working and what wasn't tried. |
+| **Borked** | Tried on Quest and it doesn't work there. The reason says why, and whether a fix is coming. |
+| **Not Tested** | Nobody has tried it on Quest yet, or only an older version was tried. |
+
+A rating belongs to the version that was tested. When a mod gets a newer version, it shows Not Tested until someone
+tries the new one; the page still says how the old version did.
+
+```json
+{"format": 1, "mods": {
+  "retubed:retubed.mods.nointros": {"rating": "functional", "version": "1.2.5", "game": "20261221A",
+    "tested": "2026-12-29", "why": "What works and what doesn't, and why."}}}
+```
+
+Keys are `<list>:<mod id>`: `condiment:` for this list, `retubed:` for RETUBED-Mods.
+
 ## License
 
 Each mod keeps its own author's license; say which in the mod's description or in its package.
