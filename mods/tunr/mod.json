@@ -1,0 +1,15 @@
+{
+  "name": "TUNR",
+  "author": "TomTTFB",
+  "description": "A vendo app that tunes the gun in your hand: fire rate, bolt weight, spring, gas, recoil and infinite ammo. Changes are for that one gun, until you leave the scene. Needs H3Lib. This entry follows its releases.",
+  "home": "https://github.com/tomTTFB/tunr",
+  "license": "MIT",
+  "needs": [
+    "h3lib"
+  ],
+  "tags": [
+    "gameplay"
+  ],
+  "version": "0.2.2",
+  "game": "20261221A"
+}
