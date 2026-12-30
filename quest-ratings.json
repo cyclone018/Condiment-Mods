@@ -11,7 +11,7 @@
     },
     "condiment:tubekit": {
       "rating": "functional",
-      "version": "1.4.0",
+      "version": "1.4.0-0.2.1-qst",
       "game": "20261221A",
       "tested": "2026-12-29",
       "why": "Built for Quest. It starts, gives RETUBED mods their settings pages and wrist rows, and guards saved groups from items that aren't installed. Features that need the PC RETUBED itself say they're unavailable."

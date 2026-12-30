@@ -90,7 +90,7 @@
       "id": "tubekit",
       "name": "TubeKit (unofficial Quest build)",
       "author": "TimBuckrue, Quest build by cyclone018",
-      "version": "1.4.0",
+      "version": "1.4.0-0.2.1-qst",
       "description": "TimBuckrue's TubeKit 1.4.0, the toolkit RETUBED mods are built on, compiled unchanged from his source (MIT, github.com/TimBuckrue/TubeKit). Unofficial on Quest: please report Quest problems to Condiment, not to him. Needs RETUBED Compat Layer. Known issue: item packages based on the game's items don't work on Quest yet.",
       "file": "TubeKit.zip",
       "path": "mods/tubekit/TubeKit.zip",
