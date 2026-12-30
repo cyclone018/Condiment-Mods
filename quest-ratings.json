@@ -148,6 +148,13 @@
       "game": "20261221A",
       "tested": "2026-12-29",
       "why": "Its levels are made on first start by a converter that runs on a PC (it extracts them from files of the first game). That can't run on Quest, so the mod turns itself off and the game runs without it."
+    },
+    "condiment:retubed-compat": {
+      "rating": "functional",
+      "version": "0.2.0-alpha",
+      "game": "20261221A",
+      "tested": "2026-12-29",
+      "why": "Runs 17 RETUBED-Mods mods, TubeKit and Stockpile together on a Quest 3, from startup through a Facility run, with no errors (the ratings of those mods say what each one needs from it). It's an alpha: mods not in the ratings may still hit something it doesn't handle yet."
     }
   }
 }
