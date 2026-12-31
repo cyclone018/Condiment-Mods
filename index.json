@@ -46,7 +46,28 @@
         "library"
       ],
       "license": "MIT",
-      "home": "https://github.com/h3lib/h3lib"
+      "home": "https://github.com/h3lib/h3lib",
+      "older_versions": [
+        {
+          "version": "0.17.1",
+          "path": "mods/h3lib/versions/0.17.1/libh3lib.so",
+          "size": 48945568,
+          "sha256": "9d5f596a636377056525346ede8e3c43bc11b661a4e8240c73fae3111a17aef3",
+          "game": "20261221A",
+          "date": "2026-12-30"
+        },
+        {
+          "version": "0.17.0",
+          "path": "mods/h3lib/versions/0.17.0/libh3lib.so",
+          "size": 48945680,
+          "sha256": "66d31307d68b8b4f9c1c808efd2f57172ad568296d9ead063f9c9cd5246a3b12",
+          "game": "20261221A",
+          "conflicts": [
+            "retubed-coop"
+          ],
+          "date": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "retubed-compat",
@@ -64,7 +85,44 @@
         "retubed",
         "alpha"
       ],
-      "changes": "Hotfix since 0.2.2-alpha:\n- Fixes the game crashing on any hit on a sosig with Complete H3VR2 Overhaul installed. Patches on game methods that take a game struct by reference (Gun Balance's and Difficulty's damage patches) now run through the compat layer's own hook instead of the interop's bridge, which read the struct as an object and crashed\n- A mod patch that asks for an optional (Nullable) game struct is now left out with a warning instead of crashing the game: game structs are classes on the Quest, so that type can't exist there. This leaves out Bulwark's mustard-loss patch for heavy enemies; the rest of Bulwark runs"
+      "changes": "Hotfix since 0.2.2-alpha:\n- Fixes the game crashing on any hit on a sosig with Complete H3VR2 Overhaul installed. Patches on game methods that take a game struct by reference (Gun Balance's and Difficulty's damage patches) now run through the compat layer's own hook instead of the interop's bridge, which read the struct as an object and crashed\n- A mod patch that asks for an optional (Nullable) game struct is now left out with a warning instead of crashing the game: game structs are classes on the Quest, so that type can't exist there. This leaves out Bulwark's mustard-loss patch for heavy enemies; the rest of Bulwark runs",
+      "older_versions": [
+        {
+          "version": "0.2.2-alpha",
+          "path": "mods/retubed-compat/versions/0.2.2-alpha/CondimentRetubed.zip",
+          "size": 401934,
+          "sha256": "eead3f17713c8d0437322ceccd5bf2eb0f76680384b07775c05cb1b9237fdc6a",
+          "game": "20261221A",
+          "changes": "Changes since 0.2.1-alpha, found by running all the RETUBED-list mods together on a Quest 3:\n- Patches on game methods that return a large game struct (over 16 bytes) now run instead of being left out, so Difficulty's and Armored Sosigs' prefixes on the sosig damage calculation work\n- Game delegates with by-reference parameters can be made from a mod's code: Gun Rig's pose recorder no longer fails to start\n- A game struct that a mod builds in a local variable (new NativeArray of a game struct, and similar) is now created properly; it used to be left empty. Ammo Info's damage and penetration numbers no longer fail\n- A mod's patch on a Unity job (Smooth Raids' sight check) is left out with the real reason: the game runs its jobs as Burst-compiled native code on worker threads, not through the patched method",
+          "date": "2026-12-30"
+        },
+        {
+          "version": "0.2.1-alpha",
+          "path": "mods/retubed-compat/versions/0.2.1-alpha/CondimentRetubed.zip",
+          "size": 394416,
+          "sha256": "58661f4d3faa041e33b96259b20dd87b8a99eb8965ed20de3ef6cb1a8b4f9677",
+          "game": "20261221A",
+          "changes": "Found and fixed by running all the RETUBED-list mods together on a Quest 3 (Complete H3VR2 Overhaul, Bosses, Nuketown, Gun Rig, Mag Assist and the rest):\n- Fixed a Facility crash: a mod's `using` block on a game object (Bosses) called the wrong code; game objects now get their own Dispose\n- Fixed a Hub crash: a patch on a game method that returns a large game struct (Ammo Stack's grip pose) is left out, with the reason in the log\n- Fixed crashes after mods set game objects' fields (Fair Loot's prices): the game's garbage collector is now told about each change\n- Game structs over 16 bytes (hit summaries, hall patrols) are passed to mods' patches correctly; they were read 16 bytes off\n- The register-level hook now also takes Vector3 and other all-float structs, float results and more than 8 arguments, so most damage patches (Bulwark, Better Armor, Gun Balance, Difficulty, Bosses) now run\n- Arrays of game structs (grab poses, loot rooms) are read and written as the game lays them out\n- Game dictionaries and lists a mod reads by reflection work as on PC, and what the mod adds to them is written back (Ammo Pouch, RK-1, Better Armor)\n- AccessTools.StructFieldRefAccess works on game structs (Smooth Raids)\n- RenderTexture.GetTemporary and other Unity calls the Quest build left out have stand-ins\n- A mod's injected class is checked for missing virtual methods after it's set up\n- Smooth Raids' 'Senses of the enemies' is turned off on Quest (it can't work there and failed on every AI update)\n- A patch that keeps failing is logged a few times, then counted, instead of on every call\n- Smaller fixes: a missing game class is treated as a plain object, quieter stand-ins for missing members, JSON settings conversions, and a fallback for type views that can't be made generic",
+          "date": "2026-12-30"
+        },
+        {
+          "version": "0.2.0-alpha",
+          "path": "mods/retubed-compat/versions/0.2.0-alpha/CondimentRetubed.zip",
+          "size": 379857,
+          "sha256": "7758230fa85f89cfec6a9738ac0c4de9fcfa830a5eec8eb55cc377ba122f8b79",
+          "game": "20261221A",
+          "changes": "Found and fixed by play-testing RETUBED-Mods on a Quest 3 (see each mod's Quest rating):\n- A mod's change to the game's code (Harmony transpiler), which can't run on Quest's native code, now gets a stand-in that does the same from outside, for Gimme A Break, Sprint Bob, Facility Shuffle, Hit Feedback, Dispenser Ammo, Squoin Filter and CHIPR; NoIntros' changed waits are read from what it asks for and applied as the game runs\n- Fixed a hang at startup: async game steps are followed with native hooks, and a mod's patch on one is left out (on Quest it would stop it)\n- Mods that take a 9-16 byte game struct (Facility Shuffle's and TubeKit's hall patrol patches) no longer break the game's patrol spawning: their patches run through a register-level hook\n- Game methods and assemblies show mods their PC names (Il2CppFootlong is Footlong; generated method names), game interfaces answer as on PC, and several Unity calls the Quest build left out have stand-ins (Flick Pull now finds all its hooks)\n- Random numbers and JSON pass between mods and the game (Facility Shuffle's machine stock, TubeKit's saved groups)\n- CHIPR's exact-build checks pass, and its 1.0.1 code check is answered by the stand-in that does the labelling\n- ConfiguR settings pages, LayerMask names, nested types, properties and more reflection work as on PC\n- Each mod is set up on its own: one that fails no longer stops the rest",
+          "date": "2026-12-29"
+        },
+        {
+          "version": "0.1.0-alpha",
+          "path": "mods/retubed-compat/versions/0.1.0-alpha/CondimentRetubed.zip",
+          "size": 344123,
+          "sha256": "f561c1269823179e8a794737d5c549c672a94dcfaee8aab32ec156e3cb1f6333",
+          "game": "20261221A",
+          "date": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "stockpile",
@@ -105,7 +163,20 @@
         "retubed"
       ],
       "license": "MIT",
-      "home": "https://github.com/TimBuckrue/TubeKit"
+      "home": "https://github.com/TimBuckrue/TubeKit",
+      "older_versions": [
+        {
+          "version": "1.4.0",
+          "path": "mods/tubekit/versions/1.4.0/TubeKit.zip",
+          "size": 752020,
+          "sha256": "b6df79f3a4178160da6bda470541e6856e06768f8945150c695a301273c67861",
+          "game": "20261221A",
+          "needs": [
+            "retubed-compat"
+          ],
+          "date": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "tunr",

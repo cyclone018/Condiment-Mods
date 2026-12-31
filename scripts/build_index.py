@@ -14,6 +14,12 @@ Optional in mod.json:
     "changes"    what's new in this version (shown before an update and on the mod's page)
     "tags"       ["gameplay", ...];  "home" an https page;  "license"
 An icon.png (or icon.jpg, at most 512 KB) next to mod.json is the mod's icon in the patcher.
+
+Past versions: mods/<id>/versions/<version>/ holds an older release, a mod.json (at least "version"; the rest
+is taken from the current mod.json when left out) and its one mod file, under the same file name as the current
+one. They go into the entry's "older_versions", newest first, so the patcher can offer them (patcher 0.3.0 and newer;
+older ones ignore the key). scripts/archive_version.py <id> files the current release there before a new one
+replaces it.
 The size and SHA-256 of the file are filled in here, and the patcher checks the hash after downloading.
 Exits non-zero on a bad entry.
 """
@@ -33,6 +39,78 @@ ICONS = ("icon.png", "icon.jpg")
 REF = re.compile(r"^([a-z0-9]+:)?[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
+def version_key(v):
+    """1.2.3-beta.4 -> comparable (a release after its pre-releases); unknown forms sort first"""
+    m = re.match(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[-+](.*))?$", v.strip())
+    if not m:
+        return (-1, -1, -1, 0, v)
+    pre = m.group(4)
+    return tuple(int(x or 0) for x in m.group(1, 2, 3)) + ((1, "") if pre is None else (0, pre))
+
+
+def mod_file(folder: Path):
+    files = [f for f in folder.iterdir() if f.is_file() and f.name not in ("mod.json",) + ICONS and not f.name.startswith(".")]
+    if len(files) != 1:
+        raise ValueError(f"needs exactly one mod file next to mod.json, found {len(files)}")
+    f = files[0]
+    if not FILE.match(f.name):
+        raise ValueError(f"{f.name}: must be a .dll, .so or .zip with a plain file name")
+    data = f.read_bytes()
+    if len(data) > MAX_SIZE:
+        raise ValueError(f"{f.name}: over 95 MB")
+    return f, data
+
+
+def refs(meta, out):
+    for key in ("needs", "conflicts", "tags"):
+        v = meta.get(key)
+        if v is None:
+            continue
+        if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v):
+            raise ValueError(f"\"{key}\" must be a list of texts")
+        if key != "tags":
+            for x in v:
+                if not REF.match(x):
+                    raise ValueError(f"\"{key}\": {x!r} isn't a mod id")
+        out[key] = [x.strip() for x in v]
+
+
+def past_versions(folder: Path, current: dict, current_meta: dict):
+    """mods/<id>/versions/<version>/: the older releases, newest first"""
+    root = folder / "versions"
+    if not root.is_dir():
+        return []
+    out = []
+    for vf in sorted(p for p in root.iterdir() if p.is_dir()):
+        where = f"versions/{vf.name}"
+        meta_path = vf / "mod.json"
+        if not meta_path.is_file():
+            raise ValueError(f"{where}: no mod.json")
+        meta = {**{k: v for k, v in current_meta.items() if k not in ("changes", "needs", "conflicts", "game")},
+                **json.loads(meta_path.read_text(encoding="utf-8"))}
+        version = str(meta.get("version", "")).strip()
+        if version != vf.name:
+            raise ValueError(f"{where}: its mod.json says version {version!r}; the folder must be named after it")
+        if version == current["version"]:
+            raise ValueError(f"{where}: is the current version too")
+        f, data = mod_file(vf)
+        if f.name != current["file"]:
+            raise ValueError(f"{where}: its file is {f.name}, the current one {current['file']}: "
+                             "the patcher knows a mod by its file name")
+        v = {"version": version, "path": f"mods/{folder.name}/versions/{vf.name}/{f.name}",
+             "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+        if isinstance(meta.get("game"), str) and meta["game"].strip():
+            v["game"] = meta["game"].strip()
+        refs({k: meta[k] for k in ("needs", "conflicts") if k in meta}, v)
+        if isinstance(meta.get("changes"), str) and meta["changes"].strip():
+            v["changes"] = meta["changes"].strip()
+        if isinstance(meta.get("date"), str) and re.match(r"^\d{4}-\d{2}-\d{2}$", meta["date"]):
+            v["date"] = meta["date"]
+        out.append(v)
+    out.sort(key=lambda v: version_key(v["version"]), reverse=True)
+    return out
+
+
 def entry(folder: Path):
     if not ID.match(folder.name):
         raise ValueError("folder name must be letters, digits, '.', '_' or '-'")
@@ -43,15 +121,7 @@ def entry(folder: Path):
     for key in REQUIRED:
         if not isinstance(meta.get(key), str) or not meta[key].strip():
             raise ValueError(f"mod.json needs a text \"{key}\"")
-    files = [f for f in folder.iterdir() if f.is_file() and f.name not in ("mod.json",) + ICONS and not f.name.startswith(".")]
-    if len(files) != 1:
-        raise ValueError(f"needs exactly one mod file next to mod.json, found {len(files)}")
-    f = files[0]
-    if not FILE.match(f.name):
-        raise ValueError(f"{f.name}: must be a .dll, .so or .zip with a plain file name")
-    data = f.read_bytes()
-    if len(data) > MAX_SIZE:
-        raise ValueError(f"{f.name}: over 95 MB")
+    f, data = mod_file(folder)
     out = {
         "id": folder.name,
         "name": meta["name"].strip(),
@@ -65,17 +135,7 @@ def entry(folder: Path):
     }
     if isinstance(meta.get("game"), str) and meta["game"].strip():
         out["game"] = meta["game"].strip()
-    for key in ("needs", "conflicts", "tags"):
-        v = meta.get(key)
-        if v is None:
-            continue
-        if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v):
-            raise ValueError(f"\"{key}\" must be a list of texts")
-        if key != "tags":
-            for x in v:
-                if not REF.match(x):
-                    raise ValueError(f"\"{key}\": {x!r} isn't a mod id")
-        out[key] = [x.strip() for x in v]
+    refs(meta, out)
     for key in ("changes", "license"):
         if isinstance(meta.get(key), str) and meta[key].strip():
             out[key] = meta[key].strip()
@@ -87,6 +147,11 @@ def entry(folder: Path):
                 raise ValueError(f"{icon}: over 512 KB")
             out["icon"] = f"mods/{folder.name}/{icon}"
             break
+    if isinstance(meta.get("date"), str) and re.match(r"^\d{4}-\d{2}-\d{2}$", meta["date"]):
+        out["date"] = meta["date"]
+    versions = past_versions(folder, out, meta)
+    if versions:
+        out["older_versions"] = versions
     return out
 
 

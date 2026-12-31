@@ -47,15 +47,38 @@ top, built by `scripts/build_index.py`). Its mods show as not reviewed, and the 
 
 ## Updating a mod
 
-Replace the file in its folder and raise `version` in `mod.json`. Keep the folder name and the file name the same:
+First file the current release away with `python3 scripts/archive_version.py my-mod`, so players can still go
+back to it (see Past versions). Then replace the file in its folder and raise `version` in `mod.json`. Keep the folder name and the file name the same:
 they're how the patcher knows it's the same mod. Players who installed the mod from **Browse** get the new
 version automatically the next time they open the patcher (marked with a ● badge), unless `game` names a
 different game version than the one they have; then it shows as **Update** in Browse instead. The game gets it
-with their next **Update game**. Git history keeps every earlier version.
+with their next **Update game**. A player who picked a version by hand stays on it until they pick another.
 
 When the change lands on `main`, a GitHub Action rebuilds `index.json` with each file's size and
 SHA-256. The patcher checks the hash after downloading, so don't edit `index.json` by hand.
 To check a change locally: `python3 scripts/build_index.py`.
+
+## Past versions
+
+Players can pick an older version of a mod on its page in the patcher (patcher 0.3.0 and newer), for example when
+a new release breaks something for them. Past releases live next to the current one:
+
+```
+mods/my-mod/
+  mod.json             the current release
+  MyMod.dll
+  versions/
+    1.0.0/
+      mod.json         {"version": "1.0.0", "changes": "...", "date": "2026-12-30"}
+      MyMod.dll        same file name as the current one
+```
+
+- Before replacing a mod with a new release, file the current one away:
+  `python3 scripts/archive_version.py my-mod`. Releases pulled in by the release watcher are filed away
+  automatically.
+- A past version's `mod.json` needs only `version` (the folder's name). `game`, `needs`, `conflicts`,
+  `changes` and `date` are its own; name, author and description come from the current `mod.json`.
+- To drop a past version, delete its folder.
 
 ## Mods that follow their own releases
 

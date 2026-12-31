@@ -3,6 +3,7 @@
 
     python3 scripts/watch_releases.py check          JSON list of mods with a newer release than mods/<id>/mod.json
     python3 scripts/watch_releases.py apply <id>     puts that release's file in mods/<id>/ and raises its version
+                                                     (the one it replaces goes to mods/<id>/versions/ first)
 
 A watch entry:
 
@@ -20,6 +21,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.request
 import zipfile
@@ -133,6 +135,9 @@ def apply(mod):
     if old and [f.name for f in old] != [name]:
         raise SystemExit(f"the release's file is {name}, the mod's is {', '.join(f.name for f in old)}: "
                          "a renamed file is a different mod to the patcher, so a person has to decide")
+    if old and (folder / "mod.json").is_file():
+        # the release being replaced stays installable from the patcher's version list
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "archive_version.py"), mod], check=True)
     (folder / name).write_bytes(payload)
 
     meta = dict(entry["mod.json"])

@@ -1,0 +1,6 @@
+{
+  "version": "0.2.2-alpha",
+  "game": "20261221A",
+  "changes": "Changes since 0.2.1-alpha, found by running all the RETUBED-list mods together on a Quest 3:\n- Patches on game methods that return a large game struct (over 16 bytes) now run instead of being left out, so Difficulty's and Armored Sosigs' prefixes on the sosig damage calculation work\n- Game delegates with by-reference parameters can be made from a mod's code: Gun Rig's pose recorder no longer fails to start\n- A game struct that a mod builds in a local variable (new NativeArray of a game struct, and similar) is now created properly; it used to be left empty. Ammo Info's damage and penetration numbers no longer fail\n- A mod's patch on a Unity job (Smooth Raids' sight check) is left out with the real reason: the game runs its jobs as Burst-compiled native code on worker threads, not through the patched method",
+  "date": "2026-12-30"
+}

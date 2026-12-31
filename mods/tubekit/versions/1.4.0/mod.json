@@ -1,0 +1,8 @@
+{
+  "version": "1.4.0",
+  "game": "20261221A",
+  "needs": [
+    "retubed-compat"
+  ],
+  "date": "2026-12-29"
+}
