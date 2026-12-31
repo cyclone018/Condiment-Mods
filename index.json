@@ -122,7 +122,8 @@
         "gameplay"
       ],
       "license": "MIT",
-      "home": "https://github.com/tomTTFB/tunr"
+      "home": "https://github.com/tomTTFB/tunr",
+      "icon": "mods/tunr/icon.png"
     }
   ]
 }
