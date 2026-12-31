@@ -7,7 +7,7 @@
       "version": "0.1.0",
       "game": "20261221A",
       "tested": "2026-12-29",
-      "why": "Built for Quest. Its CONDIMENT tab shows on the wrist menu."
+      "why": "Built for Quest. Correctly shown in game."
     },
     "condiment:tubekit": {
       "rating": "functional",
@@ -17,11 +17,11 @@
       "why": "Built for Quest. It starts, gives RETUBED mods their settings pages and wrist rows, and guards saved groups from items that aren't installed. Features that need the PC RETUBED itself say they're unavailable."
     },
     "condiment:stockpile": {
-      "rating": "functional",
+      "rating": "borked",
       "version": "1.0.0",
       "game": "20261221A",
       "tested": "2026-12-29",
-      "why": "Starts on Quest and ran through a Facility run with no errors."
+      "why": "Partally works; \nSeems like Money and XP are given. However the \"Three M's (Meat/Metal/Mustard)\" arent given"
     },
     "retubed:retubed.mods.nointros": {
       "rating": "functional",
@@ -154,7 +154,7 @@
       "version": "0.2.2-alpha",
       "game": "20261221A",
       "tested": "2026-12-30",
-      "why": "Built for Quest. Runs the RETUBED-list mods: with all of them on (Complete H3VR2 Overhaul, Bosses and the rest), the Hub and Facility ran without crashing. Each mod's own rating says what of it works."
+      "why": "Very Early Alpha, Expect mods to not work."
     },
     "retubed:floralys.difficulty": {
       "rating": "functional",
