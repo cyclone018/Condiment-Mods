@@ -106,6 +106,23 @@
       ],
       "license": "MIT",
       "home": "https://github.com/TimBuckrue/TubeKit"
+    },
+    {
+      "id": "tunr",
+      "name": "TUNR",
+      "author": "tomTTFB",
+      "version": "0.2.2",
+      "description": "A vendo app that tunes the gun in your hand. Needs H3Lib 0.18.0 or newer: get H3Lib too. MIT, from github.com/tomTTFB/tunr; this entry follows its releases (the native Quest file, libtunr.so).",
+      "file": "libtunr.so",
+      "path": "mods/tunr/libtunr.so",
+      "size": 37952,
+      "sha256": "230cb01a829acba5039370e33827a90342f0f49d3a35a4dca4e0fb5618d55838",
+      "game": "20261221A",
+      "tags": [
+        "gameplay"
+      ],
+      "license": "MIT",
+      "home": "https://github.com/tomTTFB/tunr"
     }
   ]
 }
