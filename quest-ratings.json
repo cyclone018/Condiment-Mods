@@ -158,10 +158,10 @@
     },
     "retubed:floralys.difficulty": {
       "rating": "functional",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "game": "20261221A",
       "tested": "2026-12-30",
-      "why": "Needs RETUBED Compat Layer 0.2.1-alpha. All 21 parts start, and the Hub and Facility ran with every part on, with no crashes. Some pieces are off on Quest: Smooth Raids' 'Senses of the enemies' (it keeps copies of the AI's native data, which Quest's interop can't make), its 'Sounds that have ended' and 'Menus and the mouse' (they look for PC-only code), and its change to the sosig damage maths; Ammo Info can't work out damage numbers; Armored Sosigs' and Difficulty's sosig damage patch and Ammo Stack's grip-pose patch are left out (the game hands those results back in a way the layer can't reach yet). The other damage patches now run, but weren't tried in a real fight."
+      "why": "PLEASE READ:\nMod mostly works; however there is one tradeoff to this mod:\n\nA hook in one of the mods, \"The Bulwark\" has reduced bleeding. However, due to how its coded, the compat layer cannot transate this, so its calls are ignored. \"That patch asks for something that can't be built on the Quest. It's now left out with a warning in the log, and the rest of Bulwark runs. The only loss is that heavy enemies bleed mustard at the normal rate.\""
     },
     "retubed:lionmanofgod.bosses": {
       "rating": "functional",
