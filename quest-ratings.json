@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "mods": {
     "condiment:condiment-wrist": {
       "rating": "functional",
@@ -191,5 +191,6 @@
       "tested": "2026-12-30",
       "why": "Starts on Quest, but its pose recorder fails there (the Quest's interop can't hand the game a callback that changes a position in place). The rest hasn't been tried in your hands yet."
     }
-  }
+  },
+  "reports": "https://condiment-reports.condiment-reports.workers.dev"
 }
