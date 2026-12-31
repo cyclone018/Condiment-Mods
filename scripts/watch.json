@@ -16,6 +16,23 @@
           "library"
         ]
       }
+    },
+    {
+      "mod": "tunr",
+      "repo": "tomTTFB/tunr",
+      "asset": "libtunr.so",
+      "prereleases": true,
+      "mod.json": {
+        "name": "TUNR",
+        "author": "tomTTFB",
+        "description": "A vendo app that tunes the gun in your hand. Needs H3Lib 0.18.0 or newer: get H3Lib too. MIT, from github.com/tomTTFB/tunr; this entry follows its releases (the native Quest file, libtunr.so).",
+        "home": "https://github.com/tomTTFB/tunr",
+        "license": "MIT",
+        "tags": [
+          "gameplay"
+        ],
+        "game": "20261221A"
+      }
     }
   ]
 }
