@@ -1,7 +1,7 @@
 {
   "name": "RETUBED Compat Layer (ALPHA)",
   "author": "cyclone018",
-  "version": "0.2.2-alpha",
+  "version": "0.2.2-alpha-1",
   "description": "ALPHA: runs RETUBED (PC BepInEx 5) mods on Quest by converting them as the game starts. Needed by TubeKit and the mods made with it. Their wrist pages show on the CONDIMENT tab when the Condiment wrist menu is also installed. Expect bugs; not every RETUBED mod works yet. Not affiliated with RETUBED. Includes Newtonsoft.Json (MIT).",
   "game": "20261221A",
   "tags": [
@@ -9,5 +9,5 @@
     "retubed",
     "alpha"
   ],
-  "changes": "Changes since 0.2.1-alpha, found by running all the RETUBED-list mods together on a Quest 3:\n- Patches on game methods that return a large game struct (over 16 bytes) now run instead of being left out, so Difficulty's and Armored Sosigs' prefixes on the sosig damage calculation work\n- Game delegates with by-reference parameters can be made from a mod's code: Gun Rig's pose recorder no longer fails to start\n- A game struct that a mod builds in a local variable (new NativeArray of a game struct, and similar) is now created properly; it used to be left empty. Ammo Info's damage and penetration numbers no longer fail\n- A mod's patch on a Unity job (Smooth Raids' sight check) is left out with the real reason: the game runs its jobs as Burst-compiled native code on worker threads, not through the patched method"
+  "changes": "Hotfix since 0.2.2-alpha:\n- Fixes the game crashing on any hit on a sosig with Complete H3VR2 Overhaul installed. Patches on game methods that take a game struct by reference (Gun Balance's and Difficulty's damage patches) now run through the compat layer's own hook instead of the interop's bridge, which read the struct as an object and crashed\n- A mod patch that asks for an optional (Nullable) game struct is now left out with a warning instead of crashing the game: game structs are classes on the Quest, so that type can't exist there. This leaves out Bulwark's mustard-loss patch for heavy enemies; the rest of Bulwark runs"
 }
