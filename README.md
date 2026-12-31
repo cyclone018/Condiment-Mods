@@ -68,7 +68,8 @@ holding one native mod: its `.so` is shipped as is. A release that renames the f
 or file copies, is skipped with a warning for a person to look at. To check by hand:
 `python3 scripts/watch_releases.py check`, or run the action from the Actions tab.
 
-Followed now: **H3Lib** ([h3lib/h3lib](https://github.com/h3lib/h3lib), pre-releases included).
+Followed now: **H3Lib** ([h3lib/h3lib](https://github.com/h3lib/h3lib)) and **TUNR** ([tomTTFB/tunr](https://github.com/tomTTFB/tunr)), pre-releases
+included.
 
 ## Quest ratings
 
