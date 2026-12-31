@@ -190,6 +190,13 @@
       "game": "20261221A",
       "tested": "2026-12-30",
       "why": "Starts on Quest, but its pose recorder fails there (the Quest's interop can't hand the game a callback that changes a position in place). The rest hasn't been tried in your hands yet."
+    },
+    "retubed:glasshead.spectateplus2": {
+      "rating": "borked",
+      "version": "0.5.0",
+      "game": "20261221A",
+      "tested": "2026-12-31",
+      "why": "This is a PC Only mod. This will not work on quest."
     }
   },
   "reports": "https://condiment-reports.condiment-reports.workers.dev"
